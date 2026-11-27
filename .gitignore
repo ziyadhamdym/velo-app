@@ -1,0 +1,12 @@
+.build/
+DerivedData/
+*.xcuserdata
+xcuserdata/
+.DS_Store
+Backend/data/
+Backend/node_modules/
+Backend/.wrangler/
+Backend/.cloudflare/
+.env
+.env.*
+/App/GoogleOAuth.local.xcconfig

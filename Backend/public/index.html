@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Velo — Watch Recording</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-pill">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span class="brand-name">Velo</span>
+      </span>
+      <span id="headerTitleCrumb" class="header-crumb">Shared Screen Recording</span>
+    </div>
+    <div class="topbar-actions">
+      <a id="fallbackStreamLink" class="btn ghost hidden" target="_blank" rel="noopener noreferrer">HD Backup Stream</a>
+      <button id="copyPageLinkBtn" class="btn primary">Copy Velo Link</button>
+    </div>
+  </header>
+
+  <section id="viewerStateScreen" class="state-banner">
+    <div class="state-icon" aria-hidden="true"></div>
+    <h2 id="stateHeading">Loading Velo recording…</h2>
+    <p id="stateDescription" class="muted-copy">Preparing your shared recording view.</p>
+  </section>
+
+  <main id="viewerMain" class="workspace hidden">
+    <section class="cinema-column">
+      <div class="player-card">
+        <div id="processingNotice" class="processing-strip hidden">
+          <span>Cloud HD stream is finalizing — if playback hasn't appeared yet, reload the player in a few seconds.</span>
+          <button id="reloadPlayerBtn" type="button" class="btn mini">Reload Player</button>
+        </div>
+
+        <div id="playerStageWrap" class="player-stage-wrap">
+          <div id="playerMount" class="player-mount"></div>
+          <div id="spatialLayer" class="spatial-layer" aria-label="Spatial Video Annotations"></div>
+        </div>
+
+        <div id="customControlsBar" class="custom-controls hidden" role="region" aria-label="Custom Video Controls">
+          <button id="playPauseBtn" class="btn mini" aria-label="Play or Pause">Play</button>
+          <span id="timeReadout" class="mono-readout">00:00 / 00:00</span>
+          <div class="timeline-wrap">
+            <input id="seekSlider" type="range" min="0" max="1000" value="0" aria-label="Seek timeline" />
+          </div>
+          <select id="speedSelect" class="speed-select" aria-label="Playback Speed">
+            <option value="1">1×</option>
+            <option value="1.25">1.25×</option>
+            <option value="1.5">1.5×</option>
+            <option value="2">2×</option>
+          </select>
+          <button id="spatialModeBtn" class="btn mini" title="Place spatial comment pin on video">Pin on Video</button>
+          <button id="fullscreenBtn" class="btn mini" aria-label="Fullscreen">Fullscreen</button>
+        </div>
+
+        <div class="video-meta">
+          <div class="title-and-reactions">
+            <div>
+              <h1 id="videoTitle">Recording</h1>
+              <div class="meta-row">
+                <span id="durationSpecBadge" class="badge"></span>
+                <span id="providerBadge" class="badge"></span>
+                <span id="versionBadge" class="badge"></span>
+                <span id="capabilityBadge" class="badge subtle-badge"></span>
+                <span id="privacyNotice" class="muted-copy"></span>
+              </div>
+            </div>
+
+            <div class="reaction-bar" role="group" aria-label="Quick Reactions">
+              <button type="button" class="reaction-chip" data-reaction="🔥">🔥</button>
+              <button type="button" class="reaction-chip" data-reaction="👏">👏</button>
+              <button type="button" class="reaction-chip" data-reaction="👍">👍</button>
+              <button type="button" class="reaction-chip" data-reaction="❤️">❤️</button>
+              <button type="button" class="reaction-chip" data-reaction="🎯">🎯</button>
+              <button type="button" class="reaction-chip" data-reaction="🚀">🚀</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <aside class="collab-card" aria-label="Interactive Collaboration">
+      <nav class="tabs" role="tablist">
+        <button class="tab-btn active" data-tab="comments" role="tab">Activity</button>
+        <button class="tab-btn" data-tab="questions" role="tab">Polls</button>
+        <button class="tab-btn" data-tab="tasks" role="tab">Tasks</button>
+      </nav>
+
+      <div id="tab-comments" class="tab-body">
+        <form id="commentForm" class="composer">
+          <div class="composer-row">
+            <input id="authorNameInput" type="text" placeholder="Your name" maxlength="60" />
+            <input id="manualTimestampInput" type="text" placeholder="00:15" class="ts-input" title="Optional timestamp (MM:SS)" />
+          </div>
+          <div id="pendingSpatialBadge" class="badge warn hidden"></div>
+          <textarea id="commentBodyInput" rows="2" placeholder="Add a comment or note…" required></textarea>
+          <div class="composer-footer">
+            <small id="timestampModeHint" class="muted-copy"></small>
+            <button type="submit" class="btn primary mini">Send</button>
+          </div>
+        </form>
+        <div id="commentsList" class="items-stack"></div>
+      </div>
+
+      <div id="tab-questions" class="tab-body hidden">
+        <div id="questionsList" class="items-stack"></div>
+      </div>
+
+      <div id="tab-tasks" class="tab-body hidden">
+        <form id="taskForm" class="composer">
+          <input id="taskTitleInput" type="text" placeholder="Add an action item…" required />
+          <div class="composer-row">
+            <select id="taskPrioritySelect">
+              <option value="medium">Medium Priority</option>
+              <option value="high">High Priority</option>
+              <option value="urgent">Urgent</option>
+              <option value="low">Low Priority</option>
+            </select>
+            <button type="submit" class="btn primary mini" style="white-space:nowrap;">Add Task</button>
+          </div>
+        </form>
+        <div id="tasksList" class="items-stack"></div>
+      </div>
+    </aside>
+  </main>
+
+  <footer class="velo-footer">
+    <span>Powered by <strong>Velo</strong> — Instant Screen Messaging</span>
+    <span id="zeroBandwidthBadge" class="footer-pill">0 Video Bytes via Velo</span>
+  </footer>
+
+  <script type="module" src="/js/viewer.mjs"></script>
+</body>
+</html>

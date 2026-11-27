@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>CFBundleDevelopmentRegion</key>
+    <string>$(DEVELOPMENT_LANGUAGE)</string>
+    <key>CFBundleExecutable</key>
+    <string>$(EXECUTABLE_NAME)</string>
+    <key>CFBundleIdentifier</key>
+    <string>$(PRODUCT_BUNDLE_IDENTIFIER)</string>
+    <key>CFBundleInfoDictionaryVersion</key>
+    <string>6.0</string>
+    <key>CFBundleName</key>
+    <string>Velo</string>
+    <key>CFBundlePackageType</key>
+    <string>APPL</string>
+    <key>CFBundleShortVersionString</key>
+    <string>1.0.0</string>
+    <key>CFBundleVersion</key>
+    <string>1</string>
+    <key>LSMinimumSystemVersion</key>
+    <string>$(MACOSX_DEPLOYMENT_TARGET)</string>
+    <key>VeloGoogleOAuthClientID</key>
+    <string>$(GOOGLE_OAUTH_MACOS_CLIENT_ID)</string>
+    <key>VeloGoogleOAuthClientSecret</key>
+    <string>$(GOOGLE_OAUTH_MACOS_CLIENT_SECRET)</string>
+    <key>NSScreenCaptureUsageDescription</key>
+    <string>Velo needs Screen &amp; System Audio Recording access to capture your selected display, window, or screen region locally.</string>
+    <key>NSCameraUsageDescription</key>
+    <string>Velo uses your camera only when you enable the optional picture-in-picture camera overlay.</string>
+    <key>NSCameraUseContinuityCameraDeviceType</key>
+    <true/>
+    <key>NSMicrophoneUsageDescription</key>
+    <string>Velo uses your microphone only when you enable voiceover narration during a recording.</string>
+    <key>NSSpeechRecognitionUsageDescription</key>
+    <string>Velo uses on-device Speech Recognition when you opt in to local transcription and chapter generation.</string>
+    <key>CFBundleURLTypes</key>
+    <array>
+        <dict>
+            <key>CFBundleTypeRole</key>
+            <string>Editor</string>
+            <key>CFBundleURLName</key>
+            <string>com.velo.recorder.url</string>
+            <key>CFBundleURLSchemes</key>
+            <array>
+                <string>velo</string>
+                <string>com.googleusercontent.apps.390306369936-u0usbeon4o6uitd2t6hjl6bfnu9tk3tk</string>
+            </array>
+        </dict>
+    </array>
+</dict>
+</plist>

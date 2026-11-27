@@ -1,0 +1,316 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 60;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		B101 /* ProductIdentity.swift in Sources */ = {isa = PBXBuildFile; fileRef = F101; };
+		B102 /* VeloError.swift in Sources */ = {isa = PBXBuildFile; fileRef = F102; };
+		B103 /* RecordingConfiguration.swift in Sources */ = {isa = PBXBuildFile; fileRef = F103; };
+		B104 /* PlaybackCapabilities.swift in Sources */ = {isa = PBXBuildFile; fileRef = F104; };
+		B105 /* StorageProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = F105; };
+		B106 /* ShareModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = F106; };
+		B107 /* AIAnalysisModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = F107; };
+		B108 /* CollaborationModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = F108; };
+		B109 /* RecordingStateMachine.swift in Sources */ = {isa = PBXBuildFile; fileRef = F109; };
+		B110 /* UploadStateMachine.swift in Sources */ = {isa = PBXBuildFile; fileRef = F110; };
+		B111 /* Recording.swift in Sources */ = {isa = PBXBuildFile; fileRef = F111; };
+		B112 /* DomainUtilities.swift in Sources */ = {isa = PBXBuildFile; fileRef = F112; };
+		B113 /* OAuthClientConfiguration.swift in Sources */ = {isa = PBXBuildFile; fileRef = F113; };
+		B201 /* SQLiteDatabase.swift in Sources */ = {isa = PBXBuildFile; fileRef = F201; };
+		B202 /* Repositories.swift in Sources */ = {isa = PBXBuildFile; fileRef = F202; };
+		B301 /* PermissionManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = F301; };
+		B302 /* CameraCaptureService.swift in Sources */ = {isa = PBXBuildFile; fileRef = F302; };
+		B303 /* AudioCaptureService.swift in Sources */ = {isa = PBXBuildFile; fileRef = F303; };
+		B304 /* FrameCompositor.swift in Sources */ = {isa = PBXBuildFile; fileRef = F304; };
+		B305 /* VideoPostProcessor.swift in Sources */ = {isa = PBXBuildFile; fileRef = F305; };
+		B306 /* RollingBufferController.swift in Sources */ = {isa = PBXBuildFile; fileRef = F306; };
+		B307 /* NativeScreenRecorder.swift in Sources */ = {isa = PBXBuildFile; fileRef = F307; };
+		B308 /* KeychainCredentialStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = F308; };
+		B309 /* GoogleDriveAuthService.swift in Sources */ = {isa = PBXBuildFile; fileRef = F309; };
+		B310 /* GoogleDriveProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = F310; };
+		B311 /* LocalFilesystemProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = F311; };
+		B312 /* SharingAPIClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = F312; };
+		B313 /* UploadQueueCoordinator.swift in Sources */ = {isa = PBXBuildFile; fileRef = F313; };
+		B314 /* LocalIntelligenceService.swift in Sources */ = {isa = PBXBuildFile; fileRef = F314; };
+		B315 /* SystemServices.swift in Sources */ = {isa = PBXBuildFile; fileRef = F315; };
+		B401 /* VeloDesignSystem.swift in Sources */ = {isa = PBXBuildFile; fileRef = F401; };
+		B402 /* AppCoordinator.swift in Sources */ = {isa = PBXBuildFile; fileRef = F402; };
+		B403 /* OnboardingAndMenuBarViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = F403; };
+		B404 /* RecorderViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = F404; };
+		B405 /* LibraryAndDetailViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = F405; };
+		B406 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F406; };
+		B501 /* VeloApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = F501; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		F101 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Sources/VeloDomain/ProductIdentity.swift; sourceTree = "<group>"; };
+		F102 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Sources/VeloDomain/Errors/VeloError.swift; sourceTree = "<group>"; };
+		F103 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Sources/VeloDomain/Models/RecordingConfiguration.swift; sourceTree = "<group>"; };
+		F104 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Sources/VeloDomain/Providers/PlaybackCapabilities.swift; sourceTree = "<group>"; };
+		F105 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Sources/VeloDomain/Providers/StorageProvider.swift; sourceTree = "<group>"; };
+		F106 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Sources/VeloDomain/Models/ShareModels.swift; sourceTree = "<group>"; };
+		F107 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Sources/VeloDomain/Models/AIAnalysisModels.swift; sourceTree = "<group>"; };
+		F108 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Sources/VeloDomain/Models/CollaborationModels.swift; sourceTree = "<group>"; };
+		F109 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Sources/VeloDomain/StateMachines/RecordingStateMachine.swift; sourceTree = "<group>"; };
+		F110 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Sources/VeloDomain/StateMachines/UploadStateMachine.swift; sourceTree = "<group>"; };
+		F111 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Sources/VeloDomain/Models/Recording.swift; sourceTree = "<group>"; };
+		F112 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Sources/VeloDomain/Utilities/DomainUtilities.swift; sourceTree = "<group>"; };
+		F113 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Sources/VeloDomain/Providers/OAuthClientConfiguration.swift; sourceTree = "<group>"; };
+		F201 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Sources/VeloPersistence/SQLiteDatabase.swift; sourceTree = "<group>"; };
+		F202 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Sources/VeloPersistence/Repositories.swift; sourceTree = "<group>"; };
+		F301 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Sources/VeloPlatform/Permissions/PermissionManager.swift; sourceTree = "<group>"; };
+		F302 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Sources/VeloPlatform/RecordingEngine/CameraCaptureService.swift; sourceTree = "<group>"; };
+		F303 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Sources/VeloPlatform/RecordingEngine/AudioCaptureService.swift; sourceTree = "<group>"; };
+		F304 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Sources/VeloPlatform/RecordingEngine/FrameCompositor.swift; sourceTree = "<group>"; };
+		F305 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Sources/VeloPlatform/RecordingEngine/VideoPostProcessor.swift; sourceTree = "<group>"; };
+		F306 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Sources/VeloPlatform/RecordingEngine/RollingBufferController.swift; sourceTree = "<group>"; };
+		F307 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Sources/VeloPlatform/RecordingEngine/NativeScreenRecorder.swift; sourceTree = "<group>"; };
+		F308 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Sources/VeloPlatform/Keychain/KeychainCredentialStore.swift; sourceTree = "<group>"; };
+		F309 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Sources/VeloPlatform/Storage/GoogleDriveAuthService.swift; sourceTree = "<group>"; };
+		F310 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Sources/VeloPlatform/Storage/GoogleDriveProvider.swift; sourceTree = "<group>"; };
+		F311 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Sources/VeloPlatform/Storage/LocalFilesystemProvider.swift; sourceTree = "<group>"; };
+		F312 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Sources/VeloPlatform/Sharing/SharingAPIClient.swift; sourceTree = "<group>"; };
+		F313 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Sources/VeloPlatform/Storage/UploadQueueCoordinator.swift; sourceTree = "<group>"; };
+		F314 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Sources/VeloPlatform/LocalAI/LocalIntelligenceService.swift; sourceTree = "<group>"; };
+		F315 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Sources/VeloPlatform/System/SystemServices.swift; sourceTree = "<group>"; };
+		F401 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Sources/VeloAppUI/DesignSystem/VeloDesignSystem.swift; sourceTree = "<group>"; };
+		F402 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Sources/VeloAppUI/AppCoordinator.swift; sourceTree = "<group>"; };
+		F403 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Sources/VeloAppUI/OnboardingAndMenuBar/OnboardingAndMenuBarViews.swift; sourceTree = "<group>"; };
+		F404 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Sources/VeloAppUI/Recorder/RecorderViews.swift; sourceTree = "<group>"; };
+		F405 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Sources/VeloAppUI/Library/LibraryAndDetailViews.swift; sourceTree = "<group>"; };
+		F406 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Sources/VeloAppUI/Settings/SettingsView.swift; sourceTree = "<group>"; };
+		F501 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = App/Sources/VeloApp.swift; sourceTree = "<group>"; };
+		F502 = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = App/Info.plist; sourceTree = "<group>"; };
+		F503 = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = App/Velo.entitlements; sourceTree = "<group>"; };
+		F504 = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = App/GoogleOAuth.xcconfig; sourceTree = "<group>"; };
+		F601 /* Velo.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Velo.app; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		B701 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		G001 = {
+			isa = PBXGroup;
+			children = (
+				F101, F102, F103, F104, F105, F106, F107, F108, F109, F110, F111, F112, F113,
+				F201, F202,
+				F301, F302, F303, F304, F305, F306, F307, F308, F309, F310, F311, F312, F313, F314, F315,
+				F401, F402, F403, F404, F405, F406,
+				F501, F502, F503, F504,
+				G002 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		G002 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				F601 /* Velo.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		T001 /* Velo */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = C002;
+			buildPhases = (
+				B801 /* Sources */,
+				B701 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = Velo;
+			productName = Velo;
+			productReference = F601 /* Velo.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		P001 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 2720;
+				LastUpgradeCheck = 2720;
+				TargetAttributes = {
+					T001 = {
+						DevelopmentTeam = Z8B34HH798;
+						ProvisioningStyle = Automatic;
+					};
+				};
+			};
+			buildConfigurationList = C001;
+			compatibilityVersion = "Xcode 15.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				ar,
+				Base,
+			);
+			mainGroup = G001;
+			productRefGroup = G002 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				T001 /* Velo */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXSourcesBuildPhase section */
+		B801 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				B101, B102, B103, B104, B105, B106, B107, B108, B109, B110, B111, B112, B113,
+				B201, B202,
+				B301, B302, B303, B304, B305, B306, B307, B308, B309, B310, B311, B312, B313, B314, B315,
+				B401, B402, B403, B404, B405, B406,
+				B501,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		C101 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				MACOSX_DEPLOYMENT_TARGET = 26.0;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = macosx;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 6.0;
+			};
+			name = Debug;
+		};
+		C102 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				MACOSX_DEPLOYMENT_TARGET = 26.0;
+				SDKROOT = macosx;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 6.0;
+			};
+			name = Release;
+		};
+		C201 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = F504;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = App/Velo.entitlements;
+				CODE_SIGN_IDENTITY = "Apple Development";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = Z8B34HH798;
+				ENABLE_HARDENED_RUNTIME = YES;
+				GOOGLE_OAUTH_MACOS_CLIENT_ID = "390306369936-u0usbeon4o6uitd2t6hjl6bfnu9tk3tk.apps.googleusercontent.com";
+				GOOGLE_OAUTH_WINDOWS_CLIENT_ID = "";
+				INFOPLIST_FILE = App/Info.plist;
+				MACOSX_DEPLOYMENT_TARGET = 26.0;
+				MARKETING_VERSION = 1.0.0;
+				OTHER_LDFLAGS = (
+					"-lsqlite3",
+					"-framework", "ScreenCaptureKit",
+					"-framework", "AVFoundation",
+					"-framework", "AVKit",
+					"-framework", "CoreMedia",
+					"-framework", "CoreVideo",
+					"-framework", "VideoToolbox",
+					"-framework", "CoreImage",
+					"-framework", "Metal",
+					"-framework", "Speech",
+					"-framework", "FoundationModels",
+					"-framework", "Carbon",
+					"-framework", "ServiceManagement",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.velo.recorder;
+				PRODUCT_NAME = Velo;
+				SWIFT_VERSION = 6.0;
+			};
+			name = Debug;
+		};
+		C202 /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = F504;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = App/Velo.entitlements;
+				CODE_SIGN_IDENTITY = "Apple Development";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = Z8B34HH798;
+				ENABLE_HARDENED_RUNTIME = YES;
+				GOOGLE_OAUTH_MACOS_CLIENT_ID = "390306369936-u0usbeon4o6uitd2t6hjl6bfnu9tk3tk.apps.googleusercontent.com";
+				GOOGLE_OAUTH_WINDOWS_CLIENT_ID = "";
+				INFOPLIST_FILE = App/Info.plist;
+				MACOSX_DEPLOYMENT_TARGET = 26.0;
+				MARKETING_VERSION = 1.0.0;
+				OTHER_LDFLAGS = (
+					"-lsqlite3",
+					"-framework", "ScreenCaptureKit",
+					"-framework", "AVFoundation",
+					"-framework", "AVKit",
+					"-framework", "CoreMedia",
+					"-framework", "CoreVideo",
+					"-framework", "VideoToolbox",
+					"-framework", "CoreImage",
+					"-framework", "Metal",
+					"-framework", "Speech",
+					"-framework", "FoundationModels",
+					"-framework", "Carbon",
+					"-framework", "ServiceManagement",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.velo.recorder;
+				PRODUCT_NAME = Velo;
+				SWIFT_VERSION = 6.0;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		C001 = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				C101 /* Debug */,
+				C102 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		C002 = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				C201 /* Debug */,
+				C202 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = P001 /* Project object */;
+}

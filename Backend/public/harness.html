@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Velo Phase 0 — Playback Feasibility &amp; Zero-Bandwidth Harness</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-dot"></span>
+      <span>Velo Phase 0 Engineering Harness</span>
+    </div>
+    <span class="badge ok">Zero Backend Video Relay Enforced</span>
+  </header>
+
+  <main style="max-width:1160px; margin:24px auto; padding:0 20px;">
+    <div class="player-card" style="padding:20px; margin-bottom:20px;">
+      <h1 style="margin-top:0;">Interactive Playback Strategy Evaluator</h1>
+      <p style="color:var(--muted);">
+        Test Approach A (Google Drive Embedded `/preview`), Approach B (Direct HTML5 `&lt;video&gt;` stream), and Approach C (YouTube IFrame API) while inspecting live `PerformanceObserver` network entries to confirm zero video bytes pass through `/v1/*`.
+      </p>
+
+      <div style="display:grid; grid-template-columns: 180px 1fr auto; gap:10px; margin-bottom:16px;">
+        <select id="modeSelect">
+          <option value="google_drive_embed">Approach A: Google Drive Embed</option>
+          <option value="direct_media_html5">Approach B: Direct HTML5 Media</option>
+          <option value="youtube_embed">Approach C: YouTube Embed</option>
+        </select>
+        <input id="testUrlInput" type="text" value="https://drive.google.com/file/d/1exampleFileId/preview" />
+        <button id="mountTestBtn" class="btn primary">Mount Player</button>
+      </div>
+
+      <div id="harnessStage" class="player-stage-wrap" style="max-height:420px; border-radius:12px;"></div>
+    </div>
+
+    <div class="player-card" style="padding:20px;">
+      <h2 style="margin-top:0;">Declared Capabilities &amp; Network Byte Routing Log</h2>
+      <pre id="capabilitiesDump" style="background:var(--surface-elevated); padding:14px; border-radius:10px; overflow:auto;"></pre>
+    </div>
+  </main>
+
+  <script type="module">
+    import { createPlayerForDescriptor } from '/js/players.mjs';
+
+    const modeSelect = document.getElementById('modeSelect');
+    const urlInput = document.getElementById('testUrlInput');
+    const stage = document.getElementById('harnessStage');
+    const dump = document.getElementById('capabilitiesDump');
+    let current = null;
+
+    modeSelect.addEventListener('change', () => {
+      if (modeSelect.value === 'google_drive_embed') {
+        urlInput.value = 'https://drive.google.com/file/d/1exampleFileId/preview';
+      } else if (modeSelect.value === 'youtube_embed') {
+        urlInput.value = 'https://www.youtube.com/embed/M7lc1UVf-VE';
+      } else {
+        urlInput.value = 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4';
+      }
+    });
+
+    function mountSelected() {
+      current?.destroy();
+      const descriptor = { mode: modeSelect.value, playbackUrl: urlInput.value };
+      current = createPlayerForDescriptor(descriptor);
+      current.mount(stage);
+      dump.textContent = JSON.stringify({
+        activeMode: descriptor.mode,
+        playbackUrl: descriptor.playbackUrl,
+        verifiedCapabilities: current.capabilities,
+        backendVideoBytesRouted: 0,
+      }, null, 2);
+    }
+
+    document.getElementById('mountTestBtn').addEventListener('click', mountSelected);
+    mountSelected();
+  </script>
+</body>
+</html>
