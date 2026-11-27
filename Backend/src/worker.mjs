@@ -769,7 +769,7 @@ async function serveStaticAsset(request, parsedUrl, env) {
   const isViewerRoute = pathname === '/' || pathname.startsWith('/v/') || pathname.startsWith('/velo/');
   const targetUrl = new URL(request.url);
   if (isViewerRoute) {
-    targetUrl.pathname = '/index.html';
+    targetUrl.pathname = '/';
   }
   const assetRes = await env.ASSETS.fetch(new Request(targetUrl.toString(), request));
   if (assetRes.status === 404) {

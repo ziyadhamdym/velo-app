@@ -23,8 +23,8 @@ public struct ProductIdentity: Sendable, Codable, Equatable {
         bundleIdentifier: String = "com.velo.recorder",
         urlScheme: String = "velo",
         dedicatedCloudFolderName: String = "Velo Recordings",
-        defaultAPIBaseURL: URL = URL(string: "http://127.0.0.1:8787")!,
-        defaultShareBaseURL: URL = URL(string: "http://localhost:8787")!,
+        defaultAPIBaseURL: URL = URL(string: "https://velo-sharing.ziyadhamdym.workers.dev")!,
+        defaultShareBaseURL: URL = URL(string: "https://velo-sharing.ziyadhamdym.workers.dev")!,
         dailyUploadSoftLimitBytes: Int64 = 700 * 1024 * 1024 * 1024,
         maxMetadataPayloadBytes: Int = 64 * 1024,
         minimumFreeDiskBytes: Int64 = 512 * 1024 * 1024

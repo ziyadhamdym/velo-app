@@ -178,8 +178,12 @@ public final class AppCoordinator {
                 loadedPrefs.defaultTitleFormat = "Record {n}"
                 didMigratePrefs = true
             }
-            if loadedPrefs.shareBaseURLString == "http://127.0.0.1:8787" {
-                loadedPrefs.shareBaseURLString = "http://localhost:8787"
+            if loadedPrefs.apiBaseURLString == "http://127.0.0.1:8787" || loadedPrefs.apiBaseURLString == "http://localhost:8787" {
+                loadedPrefs.apiBaseURLString = identity.defaultAPIBaseURL.absoluteString
+                didMigratePrefs = true
+            }
+            if loadedPrefs.shareBaseURLString == "http://127.0.0.1:8787" || loadedPrefs.shareBaseURLString == "http://localhost:8787" {
+                loadedPrefs.shareBaseURLString = identity.defaultShareBaseURL.absoluteString
                 didMigratePrefs = true
             }
             if !loadedPrefs.automaticSharingAfterConsent && loadedPrefs.lastRecordingConfig.defaultSharingVisibility == .privateAccess {
